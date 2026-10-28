@@ -16,23 +16,17 @@ class AllocationRule extends Model
     protected $fillable = [
         'id',
         'name',
-        'from_account_id',
-        'execution_day',
+        'category_id',
         'is_active',
-    ];
-
-    protected $casts = [
-        'execution_day' => 'integer',
-        'is_active'     => 'boolean',
     ];
 
     /* =========================================================================
      * リレーション
      * ========================================================================= */
 
-    public function fromAccount(): BelongsTo
+    public function category(): BelongsTo
     {
-        return $this->belongsTo(Account::class, 'from_account_id');
+        return $this->belongsTo(Category::class);
     }
 
     public function items(): HasMany
@@ -56,38 +50,5 @@ class AllocationRule extends Model
         if ($totalPercentage > 100.0) {
             throw new InvalidArgumentException('配分割合の合計が 100% を超えています。');
         }
-    }
-
-    /**
-     * 配分ルールに基づいて Transaction（下書き）のコレクションを生成する
-     */
-    public function generateTransaction(string $date, float $baseAmount = 0.0): Collection
-    {
-        if (!$this->is_active) {
-            return collect();
-        }
-
-        $transactions = collect();
-
-        foreach ($this->items as $item) {
-            $allocationAmount = $item->calculateAmount($baseAmount);
-
-            if ($allocationAmount <= 0) {
-                continue;
-            }
-
-            // 配分先口座・カテゴリは $item（AllocationRuleItem）から取得する
-            $transactions->push(new Transaction([
-                'type'            => 'transfer',
-                'from_account_id' => $this->from_account_id,
-                'to_account_id'   => $item->to_account_id,
-                'category_id'     => $item->category_id,
-                'amount'          => $allocationAmount,
-                'date'            => $date,
-                'description'     => "[自動配分] {$this->name} - {$item->name}",
-            ]));
-        }
-
-        return $transactions;
     }
 }

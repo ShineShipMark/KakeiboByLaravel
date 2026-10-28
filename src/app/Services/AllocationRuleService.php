@@ -5,7 +5,6 @@ use App\Data\Allocation\SaveAllocationRuleData;
 use App\Data\Allocation\SaveAllocationRuleItemData;
 use App\Models\AllocationRule;
 use App\Models\AllocationRuleItem;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class AllocationRuleService
@@ -33,6 +32,8 @@ class AllocationRuleService
             $rule = AllocationRule::updateOrCreate(
                 ['id' => $data->id],
                 ['name' => $data->name],
+                ['category_id' => $data->categoryId],
+                ['is_active' => $data->isActive],
             );
 
             $rule->items()->delete();

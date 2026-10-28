@@ -57,6 +57,8 @@ declare namespace App {
       export type SaveAllocationRuleData = {
         id: number | null;
         name: string;
+        categoryId: number;
+        isActive: boolean;
         items: App.Data.Allocation.SaveAllocationRuleItemData[];
       };
       export type SaveAllocationRuleItemData = {

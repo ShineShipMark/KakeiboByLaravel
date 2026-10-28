@@ -13,7 +13,10 @@ class SaveAllocationRuleData extends Data
         public ?int $id,
         #[Required]
         public string $name,
-
+        #[Required]
+        public int $categoryId,
+        #[Required]
+        public bool $isActive,
         /** @var SaveAllocationRuleItemData[] */
         #[DataCollectionOf(SaveAllocationRuleItemData::class)]
         public array $items = [],

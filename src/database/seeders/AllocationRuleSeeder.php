@@ -16,10 +16,15 @@ class AllocationRuleSeeder extends Seeder
     public function run(): void
     {
         AllocationRule::create([
-            'name' => '毎月のルール',
+            'name' => '給料',
+            'category_id' => Category::where('name', '基本給')->firstOrFail(),
             'is_active' => true,
         ]);
 
-     
+        AllocationRule::create([
+            'name' => '賞与',
+            'category_id' => Category::where('name', '賞与')->firstOrFail(),
+            'is_active' => true,
+        ]);
     }
 }

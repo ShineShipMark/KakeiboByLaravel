@@ -14,7 +14,10 @@ return new class extends Migration
         Schema::create('allocation_rules', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('keyword')->default('');
+            $table->foreignId('category_id')
+                ->unique()
+                ->constrained('categories') 
+                ->restrictOnDelete();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

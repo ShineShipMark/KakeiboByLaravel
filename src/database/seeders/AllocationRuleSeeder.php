@@ -17,13 +17,13 @@ class AllocationRuleSeeder extends Seeder
     {
         AllocationRule::create([
             'name' => '給料',
-            'category_id' => Category::where('name', '基本給')->firstOrFail(),
+            'income_category_id' => Category::where('name', '基本給')->firstOrFail()->id,
             'is_active' => true,
         ]);
 
         AllocationRule::create([
             'name' => '賞与',
-            'category_id' => Category::where('name', '賞与')->firstOrFail(),
+            'income_category_id' => Category::where('name', '賞与')->firstOrFail()->id,
             'is_active' => true,
         ]);
     }

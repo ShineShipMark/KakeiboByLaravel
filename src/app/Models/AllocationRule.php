@@ -16,17 +16,21 @@ class AllocationRule extends Model
     protected $fillable = [
         'id',
         'name',
-        'category_id',
+        'income_category_id',
         'is_active',
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
     ];
 
     /* =========================================================================
      * リレーション
      * ========================================================================= */
 
-    public function category(): BelongsTo
+    public function incomeCategory(): BelongsTo
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(Category::class, 'income_category_id');
     }
 
     public function items(): HasMany

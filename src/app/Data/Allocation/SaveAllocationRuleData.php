@@ -10,11 +10,10 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class SaveAllocationRuleData extends Data
 {
     public function __construct(
-        public ?int $id,
         #[Required]
         public string $name,
         #[Required]
-        public int $categoryId,
+        public int $incomeCategoryId,
         #[Required]
         public bool $isActive,
         /** @var SaveAllocationRuleItemData[] */

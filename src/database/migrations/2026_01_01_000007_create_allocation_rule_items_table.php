@@ -18,6 +18,8 @@ return new class extends Migration
             $table->foreignId('allocation_rule_id')
                 ->constrained('allocation_rules') 
                 ->cascadeOnDelete();
+            $table->unique(['allocation_rule_id', 'category_id']);
+
 
             $table->foreignId('to_account_id')
                 ->constrained('accounts')

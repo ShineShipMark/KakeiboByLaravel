@@ -9,40 +9,35 @@ use Illuminate\Support\Facades\DB;
 
 class AllocationRuleService
 {
-    public function createAllocationRuleItem(int $allocationRuleId, SaveAllocationRuleItemData $data):SaveAllocationRuleItemData
+    private function createAllocationRuleItem(AllocationRule $allocationRule, SaveAllocationRuleItemData $data):SaveAllocationRuleItemData
     {
-        return DB::transaction(function () use ($allocationRuleId, $data){
-            $allocationRuleItem = AllocationRuleItem::create([
-                'allocation_rule_id'=> $allocationRuleId,
-                'to_account_id'=> $data->toAccountId,
-                'category_id' => $data->categoryId, // タイポ修正
-                'type' => $data->type,
-                'amount' => $data->amount,
-                'percentage' => $data->percentage,
-                'priority' => $data->priority,
-            ]);
-
-            return SaveAllocationRuleItemData::from($allocationRuleItem);
-        });
+        $allocationRuleItem = $allocationRule->items()->create([
+            'to_account_id'=> $data->toAccountId,
+            'category_id' => $data->categoryId, 
+            'type' => $data->type,
+            'amount' => $data->amount,
+            'percentage' => $data->percentage,
+            'priority' => $data->priority,
+        ]);
+        return SaveAllocationRuleItemData::from($allocationRuleItem);
     }
 
-    public function saveAllocationRule(SaveAllocationRuleData $data): SaveAllocationRuleData
+    public function saveAllocationRule(AllocationRule $allocationRule, SaveAllocationRuleData $data): SaveAllocationRuleData
     {
-        return DB::transaction(function () use ($data){
-            $rule = AllocationRule::updateOrCreate(
-                ['id' => $data->id],
-                ['name' => $data->name],
-                ['category_id' => $data->categoryId],
-                ['is_active' => $data->isActive],
-            );
+        return DB::transaction(function () use ($allocationRule, $data){
+            $allocationRule->fill(
+                ['name' => $data->name,
+                'income_category_id' => $data->incomeCategoryId,
+                'is_active' => $data->isActive],
+            )->save();
 
-            $rule->items()->delete();
+            $allocationRule->items()->delete();
 
             foreach ($data->items as $itemData) {
-                $this->createAllocationRuleItem($rule->id, $itemData);
+                $this->createAllocationRuleItem($allocationRule, $itemData);
             }
 
-            return SaveAllocationRuleData::from($rule->load('items'));
+            return SaveAllocationRuleData::from($allocationRule->load('items'));
         });
     }
 }

@@ -39,6 +39,8 @@ const getInitialData = (): SaveAllocationRuleData => {
     return {
         id: null,
         name: '',
+        incomeCategoryId: 0,
+        isActive: true,
         items: getInitialItemData(),
     }
 }

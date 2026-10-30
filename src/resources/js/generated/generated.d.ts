@@ -55,9 +55,8 @@ declare namespace App {
         priority: number;
       };
       export type SaveAllocationRuleData = {
-        id: number | null;
         name: string;
-        categoryId: number;
+        incomeCategoryId: number;
         isActive: boolean;
         items: App.Data.Allocation.SaveAllocationRuleItemData[];
       };

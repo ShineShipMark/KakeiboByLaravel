@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('allocation_rules', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->foreignId('category_id')
+            $table->foreignId('income_category_id')
                 ->unique()
                 ->constrained('categories') 
                 ->restrictOnDelete();

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AllocationController;
+use App\Http\Controllers\AllocationRuleController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\InputController;
@@ -13,8 +14,9 @@ Route::get('/', function () {
     return Inertia::render('Welcome');
 })->name('home');
 
-Route::resource('transactions', TransactionController::class)->only(['index', 'create', 'store', 'update', 'destroy']);
+Route::resource('transactions', TransactionController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
 Route::resource('categories', CategoryController::class);
+Route::resource('allocation-rules', AllocationRuleController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']); 
 
 Route::get('/input',[InputController::class, 'index'])->name('input.index');
 Route::post('/input', [InputController::class, 'store'])->name('input.store');

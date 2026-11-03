@@ -9,23 +9,25 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import { TransactionTypeWithAll } from '@/types/vue-types';
+import { usePage } from '@inertiajs/vue3';
 import { computed, watch } from 'vue';
+import Card from '../ui/card/Card.vue';
 
-type CategoryData = App.Data.Category.CategoryResponseData
 type TransactionType = TransactionTypeWithAll
 
-const props = defineProps<{
-    categories: CategoryData[]
-    transactionType: TransactionType
-}>()
+const props = defineProps<{ transactionType: TransactionType }>()
+
+const page = usePage();
+
+const categories = computed(() => page.props.categories);
 
 // 3. v-model:categoryId と同期するモデル定義
 const categoryId = defineModel<number | null>('categoryId')
 
 // 4. 種別（transactionType）に合わせてカテゴリを自動絞り込み
 const filteredCategories = computed(() => {
-    if (props.transactionType === 'all') return props.categories;
-    return props.categories.filter((cat) => {
+    if (props.transactionType === 'all') return categories.value;
+    return categories.value.filter((cat) => {
         return cat.type === props.transactionType
     })
 })
@@ -43,9 +45,10 @@ watch(() => props.transactionType, () => {
             <SelectValue placeholder="目的を選択" />
         </SelectTrigger>
         <SelectContent>
-            <SelectGroup>
-                <SelectLabel>目的</SelectLabel>
-                <SelectItem :key="child.id" v-for="child in filteredCategories" :value="child.id">
+            <Card>目的</Card>
+            <SelectGroup :key="parent.id" v-for="parent in filteredCategories">
+                <SelectLabel>{{ parent.name }}</SelectLabel>
+                <SelectItem :key="child.id" v-for="child in parent.children" :value="child.id">
                     {{ child.name }}
                 </SelectItem>
             </SelectGroup>

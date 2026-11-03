@@ -166,8 +166,7 @@ const meta = computed(() => props.transactions.meta);
                     <FieldLabel>
                         目的
                     </FieldLabel>
-                    <SetSelectPurpose v-model:category-id="form.categoryId" :categories="categories"
-                        :transaction-type="form.type" />
+                    <SetSelectPurpose v-model:category-id="form.categoryId" :transaction-type="form.type" />
                 </Field>
                 <Field>
                     <FieldLabel>

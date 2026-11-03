@@ -131,8 +131,7 @@ const toAccountLabel = computed(() => form.type === 'transfer' ? '振替元' : '
                         <FieldLabel>
                             目的
                         </FieldLabel>
-                        <SetSelectPurpose v-model:category-id="form.categoryId" :categories="categories"
-                            :transaction-type="form.type" />
+                        <SetSelectPurpose v-model:category-id="form.categoryId" :transaction-type="form.type" />
                     </Field>
                     <Field>
                         <SetAmount v-model="form.amount" />

@@ -33,22 +33,17 @@ declare namespace App {
       export type AllocationPreviewData = {
         categoryId: number;
       };
-      export type AllocationsCategoriesData = {
-        categories: App.Data.Category.CategoryResponseData[];
-        accounts: App.Data.Account.GetAccountData[];
-      };
-      export type ExecuteAllocationData = {
-        allocationRuleId: number;
-        sourceAmount: number;
-        executeDate: string;
-        allocations: App.Data.Allocation.AllocationItemData[] | null;
+      export type GetAllocationRuleData = {
+        id: number;
+        name: string;
+        incomeCategoryId: number;
+        isActive: boolean;
+        items: App.Data.Allocation.GetAllocationRuleItemData[];
       };
       export type GetAllocationRuleItemData = {
-        id: number | null;
+        id: number;
         toAccountId: number;
-        toAccount: App.Data.Account.GetAccountData | null;
-        categoryId: number | null;
-        category: App.Data.Category.CategoryResponseData | null;
+        categoryId: number;
         type: App.Enum.AllocationType;
         amount: number | null;
         percentage: number | null;
@@ -56,7 +51,7 @@ declare namespace App {
       };
       export type SaveAllocationRuleData = {
         name: string;
-        incomeCategoryId: number;
+        incomeCategoryId: number | null;
         isActive: boolean;
         items: App.Data.Allocation.SaveAllocationRuleItemData[];
       };

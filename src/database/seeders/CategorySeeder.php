@@ -26,19 +26,7 @@ class CategorySeeder extends Seeder
             '建て替え戻し',
         ]);
 
-        // 💡 2. 収入からの天引き・固定費控除 (Income) -> 親子ともに Income で統一！
-        $incomeDeductionParent = Category::create([
-            'name' => '給料からの各種費用差し引き',
-            'type' => CategoryType::Income,
-            'parent_id' => null,
-        ]);
-
-        $this->createChildren($incomeDeductionParent->id, CategoryType::Income, [
-            '奨学金',
-            'スマホ料金',
-            '保険',
-            '家賃',
-        ]);
+        
 
         // 3. 支出: 趣味 (Expense)
         $hobbyParent = Category::create([
@@ -69,6 +57,9 @@ class CategorySeeder extends Seeder
             'parent_id' => null,
         ]);
 
+        
+
+
         $this->createChildren($sundryParent->id, CategoryType::Expense, [
             '食料品',
             '雑貨',
@@ -84,6 +75,22 @@ class CategorySeeder extends Seeder
             'その他',
             '税金',
             '車関係',
+        ]);
+
+        // 💡 2. 収入からの天引き・固定費控除 (Income) -> 親子ともに Income で統一！
+        $deductionParent = Category::create([
+            'name' => '給料からの各種費用差し引き',
+            'type' => CategoryType::Expense,
+            'parent_id' => null,
+        ]);
+
+        
+        $this->createChildren($deductionParent->id, CategoryType::Expense, [
+            '奨学金',
+            'スマホ料金',
+            '保険',
+            '家賃',
+            'サブスク',
         ]);
 
         // 5. 振替 / 貯金目標 (Transfer)

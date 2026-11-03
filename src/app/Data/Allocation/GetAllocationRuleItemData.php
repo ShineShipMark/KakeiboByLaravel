@@ -13,11 +13,9 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class GetAllocationRuleItemData extends Data
 {
     public function __construct(
-        public ?int $id,
+        public int $id,
         public int $toAccountId,
-        public ?GetAccountData $toAccount,
-        public ?int $categoryId,
-        public ?CategoryResponseData $category,
+        public int $categoryId,
         #[Required]
         public AllocationType $type,
         public ?float $amount,

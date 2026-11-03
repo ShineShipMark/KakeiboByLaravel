@@ -13,7 +13,7 @@ class SaveAllocationRuleData extends Data
         #[Required]
         public string $name,
         #[Required]
-        public int $incomeCategoryId,
+        public ?int $incomeCategoryId,
         #[Required]
         public bool $isActive,
         /** @var SaveAllocationRuleItemData[] */

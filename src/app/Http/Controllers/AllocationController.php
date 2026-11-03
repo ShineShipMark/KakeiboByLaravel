@@ -19,20 +19,4 @@ class AllocationController extends Controller
         
         return back()->with('allocations', AllocationData::collect($allocations));
     }
-
-    public function store(SaveAllocationRuleData $data, AllocationRuleService $service)
-    {
-        $service->saveAllocationRule($data);
-
-         return redirect()->route('allocationrule.input')->with('success', '登録完了');
-    }
-
-    public function getCategories(AllocationRuleItemService $service)
-    {
-        $categories = $service->getAllocationCategories();
-
-        return Inertia::render('AllocationRule', [
-            'categories' => $categories 
-        ]);
-    }
 }

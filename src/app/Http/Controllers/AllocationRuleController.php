@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Data\Allocation\GetAllocationRuleData;
 use App\Data\Allocation\SaveAllocationRuleData;
 use App\Models\AllocationRule;
 use App\Services\AllocationRuleService;
+use Inertia\Inertia;
 
 class AllocationRuleController extends Controller
 {
@@ -21,7 +23,7 @@ class AllocationRuleController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('AllocationRule');
     }
 
     /**
@@ -45,9 +47,13 @@ class AllocationRuleController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(AllocationRule $allocationRule)
     {
-        //
+        $data = GetAllocationRuleData::fromModel($allocationRule->load('items'));
+
+        return Inertia::render('AllocationRule',[
+            'rule' => $data 
+        ]);
     }
 
     /**

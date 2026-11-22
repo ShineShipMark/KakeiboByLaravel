@@ -8,14 +8,17 @@ use App\Models\AllocationRule;
 use App\Services\AllocationRuleService;
 use Inertia\Inertia;
 
+use function PHPSTORM_META\map;
+
 class AllocationRuleController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(AllocationRuleService $service)
     {
-        //
+        $rules = $service->getAllocationRules(); 
+        return Inertia::render('AllocationRuleIndex',['ruleIndex'=> $rules]);
     }
 
     /**

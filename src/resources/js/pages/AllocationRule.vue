@@ -1,15 +1,13 @@
 <script setup lang='ts'>
-import Card from '@/components/ui/card/Card.vue';
+import { Card } from '@/components/ui/card';
 import { FieldGroup, Field, FieldLabel, FieldSet } from '@/components/ui/field';
-import { useForm, usePage } from '@inertiajs/vue3';
-import SetAmount from '@/components/inputParts/SetAmount.vue';
-import Button from '@/components/ui/button/Button.vue';
+import { Link, useForm, usePage } from '@inertiajs/vue3';
+import { SetAmount, SetSelectAccount, SetSelectPurpose } from '@/components/inputParts';
+import { Button } from '@/components/ui/button';
 import { computed } from 'vue';
 import AllocationRuleController from '@/actions/App/Http/Controllers/AllocationRuleController';
-import SetSelectAccount from '@/components/inputParts/SetSelectAccount.vue';
-import SetSelectPurpose from '@/components/inputParts/SetSelectPurpose.vue';
 import { Input } from '@/components/ui/input';
-import Label from '@/components/ui/label/Label.vue';
+import { Label } from '@/components/ui/label';
 
 
 type SaveAllocationRuleItemData = App.Data.Allocation.SaveAllocationRuleItemData;
@@ -96,6 +94,7 @@ const toggleItems = (rowCategoryId: number) => {
 
 <template>
     <Card>
+        <Link :href="AllocationRuleController.index.url()">一覧</Link>
         <form @submit.prevent="handleSubmit">
             <Card>
                 <FieldGroup>

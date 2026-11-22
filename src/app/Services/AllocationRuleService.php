@@ -1,6 +1,7 @@
 <?php
 namespace App\Services;
 
+use App\Data\Allocation\GetAllocationRuleData;
 use App\Data\Allocation\SaveAllocationRuleData;
 use App\Data\Allocation\SaveAllocationRuleItemData;
 use App\Models\AllocationRule;
@@ -39,5 +40,15 @@ class AllocationRuleService
 
             return SaveAllocationRuleData::from($allocationRule->load('items'));
         });
+    }
+    
+    public function getAllocationRules(): array
+    {
+        $rules = AllocationRule::get();
+        
+        $data = $rules->map(fn(AllocationRule $rule)=> 
+            GetAllocationRuleData::fromModel($rule))->all();
+
+        return $data;
     }
 }

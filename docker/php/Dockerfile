@@ -1,4 +1,4 @@
-FROM php:8.4-fpm
+FROM php:8.5-fpm
 
 # 必要な拡張
 RUN apt-get update && apt-get install -y \

@@ -1,29 +1,23 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import Card from '@/components/ui/card/Card.vue';
-import Button from '@/components/ui/button/Button.vue';
+import { Card } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Field, FieldSet, FieldGroup, FieldLabel } from '@/components/ui/field';
-import Textarea from '@/components/ui/textarea/Textarea.vue';
-import SetAmount from '@/components/inputParts/SetAmount.vue';
-import SetSelectPurpose from '@/components/inputParts/SetSelectPurpose.vue';
-import SetAtDate from '@/components/inputParts/SetAtDate.vue';
-import AllocationModal from '@/components/inputParts/AllocationModal.vue';
+import { Textarea } from '@/components/ui/textarea';
+import { AllocationModal, SetAmount, SetAtDate, SetSelectAccount, SetSelectPurpose } from '@/components/inputParts';
 import { router, useForm } from '@inertiajs/vue3';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import AllocationController from '@/actions/App/Http/Controllers/AllocationController';
 import TypeChangeButtons from '@/components/utilities/TypeChangeButtons.vue';
 import type { Page } from '@inertiajs/core';
 import { PagePropsWith } from '@/types';
-import SetSelectAccount from '@/components/inputParts/SetSelectAccount.vue';
+import type { TransactionData, CategoryData, TransactionType } from '@/types/app-types'
 
-type TransactionData = App.Data.Transaction.TransactionData;
-type CategoryData = App.Data.Category.CategoryResponseData;
 // 検索結果のために、TransactionData型を拡張して分配内容を持てるようにする
 type TransactionSearchedData = Omit<TransactionData, 'allocations'> & {
     allocations?: Array<{ id: number, amount: number, toAccountId: number, categoryId: number; }>
 }
 type AllocationItemData = App.Data.Allocation.AllocationItemData;
-type TransactionType = App.Enum.TransactionType;
 // 登録内容を送信するために、TransactionData型を拡張してidと分配内容が有無どちらでも可能にして、登録と編集どちらにも対応できる型にする
 type TransactionFormType = Omit<TransactionData, 'id' | 'allocations'> & {
     id?: number | null,

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Card from '@/components/ui/card/Card.vue';
+import { Card } from '@/components/ui/card';
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Button } from '@/components/ui/button';
@@ -8,10 +8,8 @@ import {
     Dialog, DialogTrigger
 } from '@/components/ui/dialog';
 import EditModal from '@/components/historyParts/EditModal.vue';
-import SetAtDate from '@/components/inputParts/SetAtDate.vue';
-import SetSelectPurpose from '@/components/inputParts/SetSelectPurpose.vue';
-import Textarea from '@/components/ui/textarea/Textarea.vue';
-import SetSelectAccount from '@/components/inputParts/SetSelectAccount.vue';
+import { SetAtDate, SetSelectAccount, SetSelectPurpose } from '@/components/inputParts';
+import { Textarea } from '@/components/ui/textarea';
 import { router, useForm, usePage } from '@inertiajs/vue3';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import { config } from '@/types/vue-types';

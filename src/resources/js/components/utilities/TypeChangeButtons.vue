@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
-import Card from '@/components/ui/card/Card.vue';
-import Label from '@/components/ui/label/Label.vue';
+import { Card } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
 import { config } from '@/types/vue-types';
 import { InertiaForm } from '@inertiajs/vue3';
 type TransactionData = App.Data.Transaction.TransactionData;

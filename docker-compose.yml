@@ -1,6 +1,6 @@
 services:
   nginx:
-    image: nginx:alpine
+    image: nginx:stable
     container_name: kakeibobylaravel-nginx
     ports:
       - "80:80"
@@ -33,9 +33,10 @@ services:
       - "5173:5173"
 
   mysql:
-    image: mariadb:11.7
+    image: mariadb:11.8
     container_name: kakeibobylaravel-mysql
     environment:
+      MARIADB_AUTO_UPGRADE: "1"
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: laravel
       MYSQL_USER: laravel

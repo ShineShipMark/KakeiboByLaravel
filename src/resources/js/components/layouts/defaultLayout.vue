@@ -3,7 +3,7 @@ import { router, usePage } from '@inertiajs/vue3';
 import { SidebarProvider, SidebarTrigger } from '../ui/sidebar';
 import AppSideBar from '../utilities/AppSideBar.vue';
 import { computed, ref } from 'vue';
-import Card from '@/components/ui/card/Card.vue';
+import { Card } from '@/components/ui/card';
 
 const page = usePage();
 

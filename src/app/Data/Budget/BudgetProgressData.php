@@ -4,20 +4,32 @@ namespace App\Data\Budget;
 
 use App\Models\Category;
 use App\ValueObjects\BillingPeriod;
+use Spatie\LaravelData\Attributes\Validation\Exists;
+use Spatie\LaravelData\Attributes\Validation\Max;
+use Spatie\LaravelData\Attributes\Validation\Min;
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Symfony\Contracts\Service\Attribute\Required;
 
 #[TypeScript]
 class BudgetProgressData extends Data
 {
     public function __construct(
+        #[Exists('categories', 'id')]
         public int $categoryId,
+        #[Required, Max(255)]
         public string $categoryName,
+        #[Min(0)]
         public int $baseBudgetAmount,    // 基本設定額
+        #[Min(0)]
         public int $carryoverAmount,     // 💡 追加: 前月からの繰越額
+        #[Min(0)]
         public int $totalBudgetAmount,
+        #[Min(0)]
         public int $spentAmount,
+        #[Min(0)]
         public int $remainingAmount,
+        #[Min(0),Max(100)]
         public float $usageRate,
         public bool $isOver,
     ) {}

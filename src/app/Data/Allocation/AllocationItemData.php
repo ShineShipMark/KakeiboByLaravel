@@ -2,6 +2,7 @@
 
 namespace App\Data\Allocation;
 
+use Spatie\LaravelData\Attributes\Validation\Exists;
 use Spatie\LaravelData\Attributes\Validation\Min;
 use Spatie\LaravelData\Attributes\Validation\Required;
 use Spatie\LaravelData\Data;
@@ -11,10 +12,9 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class AllocationItemData extends Data
 {
     public function __construct(
-        #[Required]
+        #[Exists('categories', 'id')]
         public int $categoryId,
-        #[Required] 
-        #[Min(1)]
+        #[Min(0)]
         public int $amount,
         public ?int $toAccountId = null,
         public ?int $id = null,

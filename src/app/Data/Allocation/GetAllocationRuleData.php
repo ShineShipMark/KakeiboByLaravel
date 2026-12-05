@@ -4,16 +4,21 @@ namespace App\Data\Allocation;
 
 use App\Models\AllocationRule;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\Attributes\Validation\Exists;
+use Spatie\LaravelData\Attributes\Validation\Max;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\Lazy;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Symfony\Contracts\Service\Attribute\Required;
 
 #[TypeScript]
 class GetAllocationRuleData extends Data
 {
     public function __construct(
         public int $id,
+        #[Required, Max(255)]
         public string $name,
+        #[Required,Exists('categories', 'id')]
         public int $incomeCategoryId,
         public bool $isActive,
         #[DataCollectionOf(GetAllocationRuleItemData::class)]

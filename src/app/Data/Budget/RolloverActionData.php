@@ -3,6 +3,7 @@
 namespace App\Data\Budget;
 
 use App\Enum\RolloverActionType;
+use Spatie\LaravelData\Attributes\Validation\Exists;
 use Spatie\LaravelData\Attributes\Validation\Min;
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;

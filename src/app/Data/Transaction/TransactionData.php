@@ -8,6 +8,7 @@ use App\Data\Allocation\AllocationItemData;
 use Spatie\LaravelData\Attributes\Validation\Min;
 use Spatie\LaravelData\Attributes\Validation\Required;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\Attributes\Validation\Exists;
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -19,7 +20,7 @@ class TransactionData extends Data
         #[Required]
         public TransactionType $type,
 
-        #[Required, Min(1)]
+        #[Min(0)]
         public int $amount,
 
         #[Required]
@@ -30,7 +31,6 @@ class TransactionData extends Data
         public ?int $categoryId,
         public ?string $description,
         public ?int $parentTransactionId = null,
-
         #[DataCollectionOf(AllocationItemData::class)]
         /** @var AllocationItemData[]|null */
         public ?array $allocations = [],

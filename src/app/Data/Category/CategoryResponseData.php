@@ -4,16 +4,19 @@ namespace App\Data\Category;
 
 use App\Enum\CategoryType;
 use App\Models\Category;
+use Spatie\LaravelData\Attributes\Validation\Max;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\Lazy;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptType;
+use Symfony\Contracts\Service\Attribute\Required;
 
 #[TypeScript]
 class CategoryResponseData extends Data
 {
     public function __construct(
         public int $id,
+        #[Required, Max(255)]
         public string $name,
         public CategoryType $type,
         public ?int $parentId,

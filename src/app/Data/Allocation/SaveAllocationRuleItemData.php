@@ -2,6 +2,7 @@
 namespace App\Data\Allocation;
 
 use App\Enum\AllocationType;
+use Spatie\LaravelData\Attributes\Validation\Exists;
 use Spatie\LaravelData\Attributes\Validation\Min;
 use Spatie\LaravelData\Attributes\Validation\Required;
 use Spatie\LaravelData\Data;
@@ -12,9 +13,9 @@ class SaveAllocationRuleItemData extends Data
 {
     public function __construct(
         public ?int $id,
-        #[Required]
+        #[Exists('accounts', 'id')]
         public ?int $toAccountId,
-        #[Required]
+        #[Exists('categories', 'id')]
         public int $categoryId,
         #[Required]
         public AllocationType $type,

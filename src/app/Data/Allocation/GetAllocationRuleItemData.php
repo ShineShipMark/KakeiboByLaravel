@@ -1,9 +1,9 @@
 <?php
 namespace App\Data\Allocation;
 
-use App\Data\Account\GetAccountData;
-use App\Data\Category\CategoryResponseData;
 use App\Enum\AllocationType;
+use Spatie\LaravelData\Attributes\Validation\Exists;
+use Spatie\LaravelData\Attributes\Validation\Max;
 use Spatie\LaravelData\Attributes\Validation\Min;
 use Spatie\LaravelData\Attributes\Validation\Required;
 use Spatie\LaravelData\Data;
@@ -14,7 +14,9 @@ class GetAllocationRuleItemData extends Data
 {
     public function __construct(
         public int $id,
+        #[Exists('accounts','id')]
         public int $toAccountId,
+        #[Exists('categories', 'id')]
         public int $categoryId,
         #[Required]
         public AllocationType $type,

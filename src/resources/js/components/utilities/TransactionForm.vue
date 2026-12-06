@@ -5,13 +5,12 @@ import { Button } from '@/components/ui/button';
 import { Field, FieldSet, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
 import { AllocationModal, SetAmount, SetAtDate, SetSelectAccount, SetSelectPurpose } from '@/components/inputParts';
-import { router, useForm } from '@inertiajs/vue3';
+import { useForm } from '@inertiajs/vue3';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import AllocationController from '@/actions/App/Http/Controllers/AllocationController';
 import TypeChangeButtons from '@/components/utilities/TypeChangeButtons.vue';
-import type { Page } from '@inertiajs/core';
-import { PagePropsWith } from '@/types';
 import type { TransactionData, CategoryData, TransactionType } from '@/types/app-types'
+import axios from 'axios';
 
 // 検索結果のために、TransactionData型を拡張して分配内容を持てるようにする
 type TransactionSearchedData = Omit<TransactionData, 'allocations'> & {
@@ -82,28 +81,32 @@ const handleAllocationConfirm = (allocations: AllocationItemData[]): void => {
     handleSubmit();
 }
 
-watch(() => form.type, (newType) => {
-    if (newType === 'income' && form.categoryId) {
-        router.patch(AllocationController.preview.url(), { category_id: form.categoryId }, {
-            preserveScroll: true,
-            preserveState: true,
-            onSuccess: (page: Page<PagePropsWith<{ allocations?: AllocationItemData[] }>>) => {
-                // 2. page.props.allocations が存在することを確認して代入
-                if (page.props.allocations) {
-                    form.allocations = page.props.allocations;
-                }
-            },
-            onError: (errors) => {
-                console.error('配分データの取得に失敗しました:', errors);
-            },
-        });
+watch(() => [form.type, form.categoryId, form.amount], async () => {
+    if (form.type === 'income' && form.categoryId && form.amount > 0) {
+        try {
+            const response = await axios.get<AllocationItemData[]>(
+                AllocationController.preview.url({
+                    query: {
+                        categoryId: form.categoryId,
+                        amount: form.amount
+                    }
+                })
+            );
+
+            form.allocations = response.data;
+
+        } catch (error) {
+            console.error('配分データの取得に失敗しました:', error);
+        }
+    } else {
+        form.allocations = [];
     }
 })
 
 const showFromAccount = computed(() => form.type === 'expense' || form.type === 'transfer')
 const showToAccount = computed(() => form.type === 'income' || form.type === 'transfer')
 const fromAccountLabel = computed(() => form.type === 'transfer' ? '振替元' : '出金元');
-const toAccountLabel = computed(() => form.type === 'transfer' ? '振替元' : '入金先');
+const toAccountLabel = computed(() => form.type === 'transfer' ? '振替先' : '入金先');
 
 </script>
 <template>

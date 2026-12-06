@@ -56,7 +56,7 @@ const deleteData = (id: number) => {
                         <Link :href="AllocationRuleController.edit.url(rule.id)">編集</Link>
                     </TableCell>
                     <TableCell>
-                        <Button v-if="rule.id" @ckick="deleteData(rule.id)">削除</Button>
+                        <Button v-if="rule.id" @click="deleteData(rule.id)">削除</Button>
                     </TableCell>
                 </TableRow>
             </TableBody>

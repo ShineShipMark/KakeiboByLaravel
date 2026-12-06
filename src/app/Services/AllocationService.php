@@ -88,10 +88,23 @@ class AllocationService
         });
     }
 
-    public function getPreview(int $categoryId):Collection
+    public function getPreview(int $categoryId, int $sourceAmount):Collection
     {
-        return Allocation::where('category_id', $categoryId)
-            ->with('category')
-            ->get();
+       $rule = AllocationRule::where('income_category_id', $categoryId)
+            ->where('is_active', true)
+            ->with('items')
+            ->first();
+
+        if($rule === null) return collect();
+
+        $allocations = $rule->items->map(function(AllocationRuleItem $item) use ($sourceAmount){
+            return new AllocationItemData(
+                categoryId: $item->category_id,
+                amount: $item->calculateAmount($sourceAmount),
+                toAccountId: $item->to_account_id,
+            );
+        });
+
+        return $allocations;
     }
 }

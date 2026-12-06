@@ -32,6 +32,7 @@ declare namespace App {
       };
       export type AllocationPreviewData = {
         categoryId: number;
+        amount: number;
       };
       export type GetAllocationRuleData = {
         id: number;

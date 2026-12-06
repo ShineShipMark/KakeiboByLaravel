@@ -16,8 +16,8 @@ class AllocationRuleService
             'to_account_id'=> $data->toAccountId,
             'category_id' => $data->categoryId, 
             'type' => $data->type,
-            'amount' => $data->amount,
-            'percentage' => $data->percentage,
+            'amount' => $data->amount ?? 0,
+            'percentage' => $data->percentage ?? 0,
             'priority' => $data->priority,
         ]);
         return SaveAllocationRuleItemData::from($allocationRuleItem);

@@ -9,7 +9,7 @@ use Spatie\LaravelData\Attributes\Validation\Max;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\Lazy;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
-use Symfony\Contracts\Service\Attribute\Required;
+use Spatie\LaravelData\Attributes\Validation\Required;
 
 #[TypeScript]
 class GetAllocationRuleData extends Data
@@ -34,7 +34,7 @@ class GetAllocationRuleData extends Data
             incomeCategoryId:$allocationRule->income_category_id,
             isActive:$allocationRule->is_active,
             items:$allocationRule->relationLoaded('items')
-            ? GetAllocationRuleItemData::collect($allocationRule->items)->toArray()
+            ? GetAllocationRuleItemData::collect($allocationRule->items)->all()
             : [],
         );
     }

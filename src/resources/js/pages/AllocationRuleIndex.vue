@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import AllocationRuleController from '@/actions/App/Http/Controllers/AllocationRuleController';
-import Button from '@/components/ui/button/Button.vue';
-import Card from '@/components/ui/card/Card.vue';
+import { Card } from '@/components/ui/card/';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Link, usePage } from '@inertiajs/vue3';
+import { Link, usePage, router } from '@inertiajs/vue3';
 import { computed } from 'vue';
+import { Button } from '@/components/ui/button';
 
 type GetAllocationRuleData = App.Data.Allocation.GetAllocationRuleData;
-
 
 const props = defineProps<{ ruleIndex: GetAllocationRuleData[] }>();
 
@@ -23,13 +22,22 @@ const categoryMap = computed(() => {
 const status = (isActive: boolean): string => {
     return isActive ? '有効' : '無効';
 }
+
+// データを削除
+const deleteData = (id: number) => {
+    if (confirm('本当に削除しますか？')) {
+        router.delete(AllocationRuleController.destroy.url(id))
+    }
+}
+
 </script>
+
 <template>
     <div>
         <Card>
             <Link :href="AllocationRuleController.create.url()">新規作成</Link>
         </Card>
-        <Table>
+        <Table v-if="ruleIndex.length">
             <TableHeader>
                 <TableRow>
                     <TableHead>分配ルール名</TableHead>
@@ -42,12 +50,19 @@ const status = (isActive: boolean): string => {
             <TableBody>
                 <TableRow v-for="rule in ruleIndex" :key="rule.id">
                     <TableCell>{{ rule.name }}</TableCell>
-                    <TableCell>{{ categoryMap.get(rule.incomeCategoryId) }}</TableCell>
+                    <TableCell>{{ categoryMap.get(rule.incomeCategoryId)?.name }}</TableCell>
                     <TableCell>{{ status(rule.isActive) }}</TableCell>
-                    <Button type="button" @click="AllocationRuleController.edit.url(rule.id)">編集</Button>
-                    <Button type="button" @click="AllocationRuleController.destroy.url(rule.id)">削除</Button>
+                    <TableCell>
+                        <Link :href="AllocationRuleController.edit.url(rule.id)">編集</Link>
+                    </TableCell>
+                    <TableCell>
+                        <Button v-if="rule.id" @ckick="deleteData(rule.id)">削除</Button>
+                    </TableCell>
                 </TableRow>
             </TableBody>
         </Table>
+        <Card v-else>
+            ルールがありません
+        </Card>
     </div>
 </template>

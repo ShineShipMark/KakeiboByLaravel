@@ -14,8 +14,8 @@ class GetAllocationRuleItemData extends Data
 {
     public function __construct(
         public int $id,
-        #[Exists('accounts','id')]
-        public int $toAccountId,
+        #[Required,Exists('accounts','id')]
+        public ?int $toAccountId,
         #[Exists('categories', 'id')]
         public int $categoryId,
         #[Required]

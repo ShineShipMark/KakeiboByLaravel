@@ -143,10 +143,11 @@ const toggleItems = (rowCategoryId: number) => {
                                 </Button>
                             </Field>
                             <Field>
-                                <SetAmount v-if="item.type === 'percentage'" v-model="item.percentage" />
+                                <SetAmount labelText="割合" suffixText="%" :min="0" :max="100"
+                                    v-if="item.type === 'percentage'" v-model="item.percentage" />
                             </Field>
                             <Field>
-                                <SetAmount v-if="item.type === 'fixed'" v-model="item.amount" />
+                                <SetAmount :min="0" v-if="item.type === 'fixed'" v-model="item.amount" />
                             </Field>
                         </FieldGroup>
                     </FieldSet>

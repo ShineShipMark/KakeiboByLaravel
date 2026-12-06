@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Data\Allocation\GetAllocationRuleData;
@@ -7,8 +6,6 @@ use App\Data\Allocation\SaveAllocationRuleData;
 use App\Models\AllocationRule;
 use App\Services\AllocationRuleService;
 use Inertia\Inertia;
-
-use function PHPSTORM_META\map;
 
 class AllocationRuleController extends Controller
 {
@@ -72,8 +69,10 @@ class AllocationRuleController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(AllocationRule $allocationRule)
     {
-        //
+        $allocationRule->delete();
+
+        return redirect()->route('allocation-rules.index')->with('message', '削除完了');
     }
 }

@@ -11,12 +11,14 @@ import {
     SidebarHeader
 } from '@/components/ui/sidebar';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
+import AllocationRuleController from '@/actions/App/Http/Controllers/AllocationRuleController';
 
 // TODO: /home・/graph はルート未定義のため直書きのまま
 const menuItems = [
     { title: 'ホーム', url: '/home' },
     { title: '入力', url: TransactionController.create.url() },
     { title: '履歴', url: TransactionController.index.url() },
+    { title: '配分ルール一覧', url: AllocationRuleController.index.url() },
     { title: 'グラフ', url: '/graph' }
 ]
 

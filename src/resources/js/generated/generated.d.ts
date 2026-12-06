@@ -42,7 +42,7 @@ declare namespace App {
       };
       export type GetAllocationRuleItemData = {
         id: number;
-        toAccountId: number;
+        toAccountId: number | null;
         categoryId: number;
         type: App.Enum.AllocationType;
         amount: number | null;

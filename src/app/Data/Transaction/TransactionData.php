@@ -49,7 +49,7 @@ class TransactionData extends Data
             description:$transaction->description,
             // ↓ リレーションがロードされている場合は DTO の配列に自動マッピングする
             allocations: $transaction->relationLoaded('allocations')
-            ? AllocationItemData::collect($transaction->allocations)->toArray()
+            ? AllocationItemData::collect($transaction->allocations)->all()
             : [],
             parentTransactionId:$transaction->parent_transaction_id,
         );

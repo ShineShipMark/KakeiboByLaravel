@@ -9,7 +9,7 @@ use Spatie\LaravelData\Data;
 use Spatie\LaravelData\Lazy;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptType;
-use Symfony\Contracts\Service\Attribute\Required;
+use Spatie\LaravelData\Attributes\Validation\Required;
 
 #[TypeScript]
 class CategoryResponseData extends Data

@@ -25,7 +25,7 @@ class TransactionService
         // ドメインモデルの各ロジック(categoryなど)からリレーション定義を取得して、
         // 関連するキーでHWEREしたSELECTで自動取得してくれる
         // (キーとなる外部キーはドメイン名+_idで自動で認識してくれる。category_idなど)
-        $query = Transaction::with(['category','fromAccount', 'toAccount'])
+        $query = Transaction::with(['category','fromAccount', 'toAccount', 'allocations'])
             ->orderBy('date', 'desc')
             ->orderBy('id', 'desc');    
 
@@ -34,7 +34,7 @@ class TransactionService
         }
 
         if ($filters->endDate) {
-            $query->where('date', '=<', $filters->endDate);
+            $query->where('date', '<=', $filters->endDate);
         }
 
         if ($filters->type !== TransactionType::All) {
@@ -100,7 +100,7 @@ class TransactionService
             $oldData = TransactionData::fromModel($transaction);
             $this->revertBalanceChange($oldData);
 
-            $transaction->update([
+            $transaction->fill([
                 'type'=>$newData->type,
                 'amount'=>$newData->amount,
                 'date'=>$newData->date,
@@ -109,6 +109,10 @@ class TransactionService
                 'category_id'=>$newData->categoryId,
                 'description'=>$newData->description,
             ]);
+
+            $transaction->validateInvariants();
+
+            $transaction->save();
 
             $this->applyBalanceChanges($newData);
             return TransactionData::fromModel($transaction);

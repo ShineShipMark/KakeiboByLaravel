@@ -89,7 +89,7 @@ class Transaction extends Model
                 throw new InvalidArgumentException('振替には振替元口座と振替先口座の両方が必要です。');
             }
 
-            if ($this->from_account_id === $this->to_account_id) {
+            if (($this->from_account_id === $this->to_account_id) && !$this->parent_transaction_id) {
                 throw new InvalidArgumentException('同一口座間での振替はできません。');
             }
         }

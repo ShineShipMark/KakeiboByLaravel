@@ -150,7 +150,7 @@ const toAccountLabel = computed(() => form.type === 'transfer' ? '振替先' : '
 
             <Field>
                 <Button v-if="showSubmitButton" type="submit" :disabled="form.processing">{{ form.id ? '更新する' : '登録する'
-                }}</Button>
+                    }}</Button>
             </Field>
         </FieldGroup>
     </Card>

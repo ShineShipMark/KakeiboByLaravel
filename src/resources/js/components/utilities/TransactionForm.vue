@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Field, FieldSet, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
 import { AllocationModal, SetAmount, SetAtDate, SetSelectAccount, SetSelectPurpose } from '@/components/inputParts';
-import { useForm } from '@inertiajs/vue3';
+import { useForm, usePage } from '@inertiajs/vue3';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import AllocationController from '@/actions/App/Http/Controllers/AllocationController';
 import TypeChangeButtons from '@/components/utilities/TypeChangeButtons.vue';
@@ -22,6 +22,10 @@ type TransactionFormType = Omit<TransactionData, 'id' | 'allocations'> & {
     id?: number | null,
     allocations?: Array<AllocationItemData>
 }
+
+const page = usePage();
+const accounts = computed(() => page.props.accounts);
+const allocationItems = computed(() => form.allocations ?? []);
 
 // definePropsで受け取るデータの型を指定して受け取り、オプショナル(?が付いている)なPropsに対して渡される値がない場合のデフォルト値をwithDefaultsで指定する
 const props = withDefaults(defineProps<{
@@ -60,8 +64,14 @@ const form = useForm<TransactionFormType>(getInitialValues());
 // 分配のモーダル開閉の制御
 const isAllocationModalOpen = ref<boolean>(false);
 
+const allocationSum = computed(() => allocationItems.value.reduce((sum, itemData) => sum + itemData.amount, 0));
+const remainingAmount = computed(() => form.amount - allocationSum.value);
+
+const limitSubmit = computed(() => allocationItems.value.length > 0 && remainingAmount.value !== 0 && form.type === 'income');
+
 // フォーム送信の制御
 const handleSubmit = () => {
+    if (limitSubmit.value) return;
     // IDが既に存在する＝編集作業の場合、put送信で更新
     if (form.id) {
         form.put(TransactionController.update.url(form.id), {
@@ -103,10 +113,14 @@ watch(() => [form.type, form.categoryId, form.amount], async () => {
     }
 })
 
+const categoryNameMap = computed(() => new Map(props.categories.map(cat => [cat.id, cat.name])));
+const accountNameMap = computed(() => new Map(accounts.value.map(ac => [ac.id, ac.name])));
+
 const showFromAccount = computed(() => form.type === 'expense' || form.type === 'transfer')
 const showToAccount = computed(() => form.type === 'income' || form.type === 'transfer')
 const fromAccountLabel = computed(() => form.type === 'transfer' ? '振替元' : '出金元');
 const toAccountLabel = computed(() => form.type === 'transfer' ? '振替先' : '入金先');
+
 
 </script>
 <template>
@@ -133,6 +147,23 @@ const toAccountLabel = computed(() => form.type === 'transfer' ? '振替先' : '
                     <Field>
                         <SetAmount v-model="form.amount" />
                     </Field>
+                    <Field v-if="allocationItems.length > 0 && form.type === 'income'">
+                        <div v-for="item in allocationItems" :key="item.categoryId">
+                            <Card>
+                                {{ accountNameMap.get(item.toAccountId ?? 0) }}
+                            </Card>
+                            <SetAmount v-model="item.amount" :label-text="categoryNameMap.get(item.categoryId)" />
+                        </div>
+                        <Card v-if="remainingAmount === 0">
+                            配分完了
+                        </Card>
+                        <Card v-else-if="remainingAmount < 0">
+                            超過：{{ remainingAmount.toLocaleString() }}円
+                        </Card>
+                        <Card v-else>
+                            残額：{{ remainingAmount.toLocaleString() }}円
+                        </Card>
+                    </Field>
                     <Field>
                         <SetAtDate v-model="form.date" />
                     </Field>
@@ -149,8 +180,9 @@ const toAccountLabel = computed(() => form.type === 'transfer' ? '振替先' : '
                 @confirm="handleAllocationConfirm" />
 
             <Field>
-                <Button v-if="showSubmitButton" type="submit" :disabled="form.processing">{{ form.id ? '更新する' : '登録する'
-                    }}</Button>
+                <Button v-if="showSubmitButton" type="submit" :disabled="form.processing || limitSubmit">{{ form.id ?
+                    '更新する' : '登録する'
+                }}</Button>
             </Field>
         </FieldGroup>
     </Card>

@@ -28,7 +28,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 開発環境（Docker）
 
-`docker-compose.yml`: `nginx`(:80) → `app`(PHP 8.4-fpm + Node 20, :8000 / Vite :5173) → `mysql`(MariaDB 11.7, DB `laravel` / `laravel` / `secret`)。`src/` が `/var/www/html` にマウントされる。
+`docker-compose.yml`: `nginx`(:80) → `app`(PHP 8.5-fpm + Node 24, :8000 / Vite :5173) → `mysql`(MariaDB 11.8, DB `laravel` / `laravel` / `secret`)。`src/` が `/var/www/html` にマウントされる。
 
 ```bash
 docker compose up -d

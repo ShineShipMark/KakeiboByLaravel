@@ -27,10 +27,11 @@ class AccountBalanceService
         );
     }
 
-    public function getMultipleAccountSummries(array $accountIds): Collection
+    public function getAllActiveSummaries():Collection
     {
-        return collect($accountIds)
-            ->map(fn(int $id) => $this->getAccountSummary($id))
-            ->keyBy('accountId');
+        return Account::where('is_active', true)
+            ->with(['savingGoals', 'fromTransactions', 'toTransactions'])
+            ->get()
+            ->map(fn(Account $account)=>AccountBalanceSummaryData::fromAccount($account));
     }
 }

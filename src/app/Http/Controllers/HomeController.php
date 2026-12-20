@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\AccountId;
 use App\Services\AccountBalanceService;
-use App\UseCases\GetBalance;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -15,9 +13,7 @@ class HomeController extends Controller
      */
     public function index(AccountBalanceService $service)
     {
-        $balances = $service->getMultipleAccountSummries([AccountId::MainBank->value, AccountId::Cash->value]);
-
-        return Inertia::render('home', ['balances' => $balances]);
+        return Inertia::render('Home', ['balances' => $service->getAllActiveSummaries()]);
     }
 
     /**

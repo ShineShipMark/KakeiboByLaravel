@@ -18,6 +18,8 @@ class StoreTransactionAction
     
     public function __invoke(TransactionData $data):void
     {
+        $this->allocationService->validateRemainingAmount($data);
+
         DB::transaction(function () use ($data){
             $transaction = $this->transactionService->createTransaction($data);
 

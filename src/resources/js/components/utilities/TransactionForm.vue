@@ -11,6 +11,7 @@ import AllocationController from '@/actions/App/Http/Controllers/AllocationContr
 import TypeChangeButtons from '@/components/utilities/TypeChangeButtons.vue';
 import type { TransactionData, CategoryData, TransactionType } from '@/types/app-types'
 import axios from 'axios';
+import FieldError from '../ui/field/FieldError.vue';
 
 // 検索結果のために、TransactionData型を拡張して分配内容を持てるようにする
 type TransactionSearchedData = Omit<TransactionData, 'allocations'> & {
@@ -164,6 +165,7 @@ const toAccountLabel = computed(() => form.type === 'transfer' ? '振替先' : '
                             残額：{{ remainingAmount.toLocaleString() }}円
                         </Card>
                     </Field>
+                    <FieldError :errors="[form.errors.allocations]" />
                     <Field>
                         <SetAtDate v-model="form.date" />
                     </Field>
@@ -182,7 +184,7 @@ const toAccountLabel = computed(() => form.type === 'transfer' ? '振替先' : '
             <Field>
                 <Button v-if="showSubmitButton" type="submit" :disabled="form.processing || limitSubmit">{{ form.id ?
                     '更新する' : '登録する'
-                }}</Button>
+                    }}</Button>
             </Field>
         </FieldGroup>
     </Card>

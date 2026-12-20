@@ -8,7 +8,7 @@ import { computed } from 'vue';
 import AllocationRuleController from '@/actions/App/Http/Controllers/AllocationRuleController';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-
+import FieldError from '@/components/ui/field/FieldError.vue';
 
 type SaveAllocationRuleItemData = App.Data.Allocation.SaveAllocationRuleItemData;
 type SaveAllocationRuleData = App.Data.Allocation.SaveAllocationRuleData;
@@ -106,6 +106,7 @@ const toggleItems = (rowCategoryId: number) => {
                         </FieldGroup>
                     </FieldSet>
                 </FieldGroup>
+                <FieldError :errors="[form.errors.incomeCategoryId]" />
             </Card>
             <Card>
                 配分先
@@ -153,6 +154,8 @@ const toggleItems = (rowCategoryId: number) => {
                     </FieldSet>
                 </FieldGroup>
             </Card>
+
+            <FieldError :errors="[form.errors.items]" />
             <Field>
                 <Button type="submit" :disabled="form.processing">登録する</Button>
             </Field>

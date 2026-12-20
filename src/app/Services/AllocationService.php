@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Data\Allocation\AllocationItemData;
 use App\Data\Transaction\TransactionData;
 use App\Enum\TransactionType;
-use App\Models\Allocation;
+use Illuminate\Validation\ValidationException;
 use App\Models\AllocationRule;
 use App\Models\AllocationRuleItem;
 use App\Models\Transaction;
@@ -90,14 +90,11 @@ class AllocationService
 
     public function getPreview(int $categoryId, int $sourceAmount):Collection
     {
-       $rule = AllocationRule::where('income_category_id', $categoryId)
-            ->where('is_active', true)
-            ->with('items')
-            ->first();
+        $checkedActiveRule = $this->findActiveRule($categoryId);
 
-        if($rule === null) return collect();
+        if(!$checkedActiveRule) return collect();
 
-        $allocations = $rule->items->map(function(AllocationRuleItem $item) use ($sourceAmount){
+        $allocations = $checkedActiveRule->items->map(function(AllocationRuleItem $item) use ($sourceAmount){
             return new AllocationItemData(
                 categoryId: $item->category_id,
                 amount: $item->calculateAmount($sourceAmount),
@@ -106,5 +103,34 @@ class AllocationService
         });
 
         return $allocations;
+    }
+
+    public function validateRemainingAmount(TransactionData $data):void
+    {
+        $type = $data->type;
+        if($type !== TransactionType::Income) return;
+        $allocations = $data->allocations ?? [];
+        $allocationsSum = array_sum(array_column($allocations, 'amount'));
+        $checkedActiveRule = $this->findActiveRule($data->categoryId);
+        $incomeAmount = $data->amount;
+        $isMismatch = $allocationsSum !== $incomeAmount;
+        $diff =  $incomeAmount - $allocationsSum;
+
+        if($checkedActiveRule !== null && $isMismatch){
+            $messagePrefix = "残額";
+            if($diff < 0) $messagePrefix = "超過額";
+            throw ValidationException::withMessages(['allocations' => "{$messagePrefix}は{$diff}円"]);
+        }
+
+    }
+
+    private function findActiveRule(?int $categoryId):?AllocationRule
+    {
+        $rule = AllocationRule::where('income_category_id', $categoryId)
+            ->where('is_active', true)
+            ->with('items')
+            ->first();
+        
+        return $rule;
     }
 }

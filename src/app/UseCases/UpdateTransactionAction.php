@@ -19,6 +19,8 @@ class UpdateTransactionAction
 
     public function __invoke(int $id, TransactionData $data):void
     {
+        $this->allocationService->validateRemainingAmount($data);
+
         DB::transaction(function () use ($id, $data){
             $this->transactionService->updateTransaction($id,$data);
             $this->allocationService->deleteAllocations($id);

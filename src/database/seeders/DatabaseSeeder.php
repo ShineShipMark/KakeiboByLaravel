@@ -21,7 +21,6 @@ class DatabaseSeeder extends Seeder
             AllocationRuleItemSeeder::class,
             BudgetSeeder::class,
             TransactionSeeder::class,
-            AllocationSeeder::class,
         ]);
     }
 }

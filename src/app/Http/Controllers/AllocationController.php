@@ -3,13 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\AllocationService;
-use App\Data\Allocation\AllocationData;
 use App\Data\Allocation\AllocationPreviewData;
-use App\Data\Allocation\SaveAllocationRuleData;
-use App\Models\AllocationRule;
-use App\Services\AllocationRuleItemService;
-use App\Services\AllocationRuleService;
-use Inertia\Inertia;
 
 class AllocationController extends Controller
 {

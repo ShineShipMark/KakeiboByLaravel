@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, watch } from 'vue';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Field, FieldSet, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
-import { AllocationModal, SetAmount, SetAtDate, SetSelectAccount, SetSelectPurpose } from '@/components/inputParts';
+import { SetAmount, SetAtDate, SetSelectAccount, SetSelectPurpose } from '@/components/inputParts';
 import { useForm, usePage } from '@inertiajs/vue3';
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import AllocationController from '@/actions/App/Http/Controllers/AllocationController';
@@ -62,9 +62,6 @@ const getInitialValues = (): TransactionFormType => {
 // フォームの初期値を入力
 const form = useForm<TransactionFormType>(getInitialValues());
 
-// 分配のモーダル開閉の制御
-const isAllocationModalOpen = ref<boolean>(false);
-
 const allocationSum = computed(() => allocationItems.value.reduce((sum, itemData) => sum + itemData.amount, 0));
 const remainingAmount = computed(() => form.amount - allocationSum.value);
 
@@ -75,21 +72,11 @@ const handleSubmit = () => {
     if (limitSubmit.value) return;
     // IDが既に存在する＝編集作業の場合、put送信で更新
     if (form.id) {
-        form.put(TransactionController.update.url(form.id), {
-            onSuccess: () => {
-                isAllocationModalOpen.value = false
-            }
-        });
+        form.put(TransactionController.update.url(form.id));
         // 登録作業の場合、Post送信で登録
     } else {
         form.post(TransactionController.store.url());
     }
-}
-
-// 分配モーダルが閉じられた場合、フォームの送信内容に分配内容を格納してフォーム送信を行う
-const handleAllocationConfirm = (allocations: AllocationItemData[]): void => {
-    form.allocations = allocations;
-    handleSubmit();
 }
 
 watch(() => [form.type, form.categoryId, form.amount], async () => {
@@ -176,10 +163,6 @@ const toAccountLabel = computed(() => form.type === 'transfer' ? '振替先' : '
                     </Field>
                 </FieldGroup>
             </FieldSet>
-
-            <AllocationModal v-model:open="isAllocationModalOpen" :total-amount="form.amount" :categories="categories"
-                :initial-allocations="form.allocations" @close="isAllocationModalOpen = false"
-                @confirm="handleAllocationConfirm" />
 
             <Field>
                 <Button v-if="showSubmitButton" type="submit" :disabled="form.processing || limitSubmit">{{ form.id ?

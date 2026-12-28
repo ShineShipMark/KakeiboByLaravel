@@ -1,93 +1,65 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
-import { Line, Bar, Pie } from 'vue-chartjs'
-import Card from '@/components/ui/card/Card.vue';
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
-import { useGraphDataStore } from '@/stores/grahpDataStore';
-import { ChartData, ChartType } from 'chart.js';
-import { useSearchParamStore } from '@/stores/searchParamStore';
-import { useMasterDataStore } from '@/stores/masterDataStore';
-import SetAtDate from '@/components/inputParts/SetAtDate.vue';
-import SetSelectPurpose from '@/components/inputParts/SetSelectPurpose.vue';
-import Button from '@/components/ui/button/Button.vue';
+import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js'
+import type { ChartData } from 'chart.js'
+import { Pie } from 'vue-chartjs'
+import { computed } from 'vue';
+import { SetAtDate } from '@/components/inputParts';
 import { useForm } from '@inertiajs/vue3';
-import { GraphParam } from '@/types/vue-types';
+import GraphController from '@/actions/App/Http/Controllers/GraphController';
+import Button from '@/components/ui/button/Button.vue';
+import FieldError from '@/components/ui/field/FieldError.vue';
+import { Card } from '@/components/ui/card';
 
-const graph_select = ref<ChartType>('line');
-const graphDataStore = useGraphDataStore();
-const searchParamStore = useSearchParamStore();
-const masterStore = useMasterDataStore();
+ChartJS.register(ArcElement, Tooltip, Legend)
 
-const form = useForm<GraphParam>(searchParamStore.initialParamState());
-const props = defineProps<{ searchedChartData: ChartData }>();
+type GraphData = App.Data.Graph.GraphData;
+type GraphFilterData = App.Data.Graph.GraphFilterData;
 
-const select_options = [
-    { value: 'line', label: '折れ線グラフ' },
-    { value: 'bar', label: '棒グラフ' },
-    { value: 'pie', label: '円グラフ' }
-];
+const props = defineProps<{ graphData: GraphData[], filters: GraphFilterData }>();
 
-onMounted(async () => {
-    if (!masterStore.purposeData) await masterStore.setPurposes(masterStore.witchExpenditure);
-    form.post(`/graph/${masterStore.currentLabels.en}`, {
-        onSuccess: () => { console.log('success!') }
-    });
+const form = useForm<GraphFilterData>({
+    startDate: props.filters.startDate,
+    endDate: props.filters.endDate
+});
+
+const chartData = computed<ChartData<'pie'>>(() => {
+    const amounts = props.graphData.map((data) => data.total);
+    const categoryNames = props.graphData.map((data) => data.categoryName);
+
+    return {
+        labels: categoryNames,
+        datasets: [{
+            data: amounts,
+            backgroundColor: ['#60a5fa', '#f87171', '#34d399', '#fbbf24', '#a78bfa', '#f472b6']
+        }]
+    }
 })
 
-const submitParam = () => {
-    form.post(`/graph/${masterStore.currentLabels.en}`, {
-        onSuccess: () => { console.log('success!') }
-    });
+const formSubmit = () => {
+    form.get(GraphController.index.url(), {
+        preserveState: true,
+        preserveScroll: true,
+    })
 }
-
-watch(() => props.searchedChartData, (newData) => {
-    graphDataStore.setChartData(newData)
-}, { immediate: true });
 
 </script>
 <template>
     <Card>
-        <Switch :checked="masterStore.witchExpenditure === 'income'" :disabled="searchParamStore.loading"
-            @update:checked="masterStore.switchExpenditure">{{ masterStore.currentLabels.ja }}</Switch>
-        <Card>
-            <Select v-model="graph_select">
-                <SelectTrigger>
-                    <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem v-for="opt in select_options" :key="opt.value" :value="opt.value">
-                        {{ opt.label }}
-                    </SelectItem>
-                </SelectContent>
-            </Select>
-        </Card>
-        <form @submit.prevent="submitParam">
-            <Card>
-                <Card>
-                    検索期間
-                </Card>
-                <SetAtDate v-model="form.first_date" />
-                ～
-                <SetAtDate v-model="form.last_date" />
-            </Card>
-            <Card>
-                <Card>
-                    目的
-                </Card>
-                <SetSelectPurpose v-if="graph_select !== 'pie'" v-model:purpose-data="masterStore.purposeData"
-                    v-model:purpose_id="form.purpose_id" />
-            </Card>
-            <Card>
-                <Button type="submit">検索</Button>
-            </Card>
+
+        <form @submit.prevent="formSubmit()">
+            <SetAtDate v-model="form.startDate" />
+            ～
+            <SetAtDate v-model="form.endDate" />
+            <Button type="submit" :disabled="form.processing">検索</Button>
         </form>
-        <Card>
-            <Line v-if="graph_select === 'line'" :data="graphDataStore.setLineGraphData()"
-                :options="graphDataStore.setLineGraphOptions()" />
-            <Bar v-else-if="graph_select === 'bar'" :data="graphDataStore.setBarGraphData()"
-                :options="graphDataStore.setBarGraphOptions()" />
-            <Pie v-else-if="graph_select === 'pie'" :data="graphDataStore.setPieGraphData()"
-                :options="graphDataStore.setPieGraphOptions()" />
-        </Card>
+        <FieldError :errors="[form.errors.startDate]" />
+        <FieldError :errors="[form.errors.endDate]" />
+
+        <div v-if="graphData.length > 0">
+            <Pie :data="chartData" />
+        </div>
+        <div v-else>
+            データが存在しません。
+        </div>
     </Card>
 </template>

@@ -17,13 +17,6 @@ declare namespace App {
       };
     }
     namespace Allocation {
-      export type AllocationData = {
-        id: number;
-        transactionId: number;
-        categoryId: number;
-        amount: number;
-        memo: string | null;
-      };
       export type AllocationItemData = {
         categoryId: number;
         amount: number;
@@ -113,6 +106,17 @@ declare namespace App {
         parentId: number | null;
         parent: App.Data.Category.CategoryResponseData | null;
         children: App.Data.Category.CategoryResponseData[] | null;
+      };
+    }
+    namespace Graph {
+      export type GraphData = {
+        categoryId: number;
+        categoryName: string;
+        total: number;
+      };
+      export type GraphFilterData = {
+        startDate: string;
+        endDate: string;
       };
     }
     namespace Transaction {

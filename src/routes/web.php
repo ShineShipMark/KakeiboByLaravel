@@ -3,6 +3,7 @@
 use App\Http\Controllers\AllocationController;
 use App\Http\Controllers\AllocationRuleController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\GraphController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MasterController;
 use App\Http\Controllers\TransactionController;
@@ -16,3 +17,4 @@ Route::resource('allocation-rules', AllocationRuleController::class)->only(['ind
 
 Route::get('/api/masters', [MasterController::class, 'index'])->name('api.masters');
 Route::get('/allocations/preview', [AllocationController::class, 'preview'])->name('allocations.preview');
+Route::get('/graph', [GraphController::class,'index'])->name('graph.index');

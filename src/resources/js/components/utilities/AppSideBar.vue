@@ -13,13 +13,14 @@ import {
 import TransactionController from '@/actions/App/Http/Controllers/TransactionController';
 import AllocationRuleController from '@/actions/App/Http/Controllers/AllocationRuleController';
 import HomeController from '@/actions/App/Http/Controllers/HomeController';
+import GraphController from '@/actions/App/Http/Controllers/GraphController';
 
 const menuItems = [
     { title: 'ホーム', url: HomeController.index.url() },
     { title: '入力', url: TransactionController.create.url() },
     { title: '履歴', url: TransactionController.index.url() },
     { title: '配分ルール一覧', url: AllocationRuleController.index.url() },
-    { title: 'グラフ', url: '/graph' }
+    { title: 'グラフ', url: GraphController.index.url() }
 ]
 
 </script>
